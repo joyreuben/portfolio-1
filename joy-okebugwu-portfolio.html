@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joy Okebugwu — Bioinformatics &amp; Genomics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1613;
+    --bg-elev:#141F1B;
+    --line:#28352F;
+    --ink:#EDF3EE;
+    --muted:#9FB3AA;
+    --amber:#E0A458;
+    --teal:#5FB3A3;
+    --coral:#D2694A;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:0 28px;}
+
+  /* ---- Track motif (signature element) ---- */
+  .track{
+    position:relative;
+    height:34px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--muted);
+  }
+  .track::before{
+    content:"";
+    position:absolute;
+    left:0; right:0; top:50%;
+    height:1px;
+    background:repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 14px);
+  }
+  .track-tick{
+    position:relative;
+    padding:3px 12px;
+    margin-right:2px;
+    background:var(--bg);
+    z-index:1;
+  }
+  .gene{
+    position:relative;
+    padding:3px 12px;
+    margin-right:4px;
+    border-radius:2px;
+    z-index:1;
+    font-size:11px;
+    letter-spacing:.02em;
+    color:#0E1613;
+    font-weight:500;
+  }
+  .gene.amber{background:var(--amber);}
+  .gene.teal{background:var(--teal);}
+  .gene.coral{background:var(--coral);}
+
+  /* ---- Hero ---- */
+  header{padding:64px 0 0;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--teal);
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(38px, 6vw, 58px);
+    line-height:1.05;
+    margin:0 0 14px;
+    letter-spacing:-0.01em;
+  }
+  .role{
+    font-size:18px;
+    color:var(--muted);
+    max-width:520px;
+    margin:0 0 34px;
+  }
+  .links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:40px;
+  }
+  .links a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--ink);
+    text-decoration:none;
+    border:1px solid var(--line);
+    padding:10px 16px;
+    border-radius:3px;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .links a:hover, .links a:focus-visible{
+    border-color:var(--teal);
+    color:var(--teal);
+  }
+  .links a.primary{
+    background:var(--teal);
+    color:#0E1613;
+    border-color:var(--teal);
+    font-weight:500;
+  }
+  .links a.primary:hover{opacity:.88; color:#0E1613;}
+
+  /* ---- Sections ---- */
+  section{padding:52px 0;}
+  .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--amber);
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    margin-bottom:20px;
+  }
+  .bio p{
+    font-size:16px;
+    color:var(--ink);
+    max-width:640px;
+    margin:0 0 16px;
+  }
+  .bio p:last-child{margin-bottom:0;}
+
+  .focus-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .focus-item{
+    background:var(--bg);
+    padding:22px;
+  }
+  .focus-item .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+  .focus-item h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:19px;
+    margin:0 0 8px;
+  }
+  .focus-item p{
+    font-size:14px;
+    color:var(--muted);
+    margin:0;
+  }
+
+  .proj{
+    border-bottom:1px solid var(--line);
+    padding:22px 0;
+    display:grid;
+    grid-template-columns:100px 1fr;
+    gap:18px;
+  }
+  .proj:first-of-type{border-top:1px solid var(--line);}
+  .proj .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--teal);
+    padding-top:2px;
+  }
+  .proj h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:18px;
+    margin:0 0 6px;
+  }
+  .proj p{
+    font-size:14.5px;
+    color:var(--muted);
+    margin:0;
+  }
+  @media (max-width:560px){
+    .proj{grid-template-columns:1fr; gap:6px;}
+  }
+
+  footer{
+    padding:44px 0 60px;
+    color:var(--muted);
+    font-size:13px;
+  }
+  footer a{color:var(--teal);}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Portfolio</div>
+    <h1>Joy Amarachi<br>Okebugwu</h1>
+    <p class="role">Bioinformatics &amp; genomics researcher applying computational methods to public health challenges across Nigeria and West Africa.</p>
+    <div class="links">
+      <a class="primary" href="https://drive.google.com/file/d/1O1Hw7xqq5odhVPSR7dohssytDLc-BzNF/view?usp=sharing" target="_blank" rel="noopener">View CV</a>
+      <a href="https://www.linkedin.com/in/joy-okebugwu-0944961b3" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/joyreuben" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <div class="track" aria-hidden="true">
+    <div class="track-tick">LOCUS</div>
+    <div class="gene teal">AMR</div>
+    <div class="gene amber">GENOMICS</div>
+    <div class="gene coral">ML</div>
+    <div class="gene teal">PUBLIC HEALTH</div>
+  </div>
+
+  <section class="bio">
+    <div class="label">About</div>
+    <p>I studied biochemistry, and by the time I graduated I already knew I wanted to go further than the lab bench. I wanted to use computers to make sense of biological data at a scale a microscope alone can't reach. That is how I found bioinformatics.</p>
+    <p>I taught myself to code so I could look at genomes and resistance patterns and actually ask questions of the data, not just collect it. I have used that skill on problems that matter here in Nigeria, from tracking drug-resistant infections to building tools that help hospitals catch duplicate tests and prescriptions before they waste a patient's time or money.</p>
+    <p>I am now doing a master's in Molecular Biology and Genomics at the Global Health and Infectious Disease Institute, where I also teach basic bioinformatics to other students as part of my scholarship. Outside of research, I run photography and digital media for my church, and I still find time to go back to classrooms and show younger students that science can be something they build a life around.</p>
+  </section>
+
+  <div class="track" aria-hidden="true">
+    <div class="track-tick">00458</div>
+    <div class="gene amber">TRACK 2</div>
+  </div>
+
+  <section>
+    <div class="label">Focus areas</div>
+    <div class="focus-grid">
+      <div class="focus-item">
+        <div class="tag">01</div>
+        <h3>AMR &amp; Genomic Surveillance</h3>
+        <p>Studying how antimicrobial resistance moves through pathogens using genome data.</p>
+      </div>
+      <div class="focus-item">
+        <div class="tag">02</div>
+        <h3>Machine Learning for Pathogens</h3>
+        <p>Building models that predict resistance and classify outbreak lineages from genomic data.</p>
+      </div>
+      <div class="focus-item">
+        <div class="tag">03</div>
+        <h3>Public Health Data Systems</h3>
+        <p>Designing tools that help clinics and surveillance teams work with data more easily.</p>
+      </div>
+      <div class="focus-item">
+        <div class="tag">04</div>
+        <h3>Science Communication</h3>
+        <p>Teaching bioinformatics and reaching students who haven't met this field yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Selected work</div>
+
+    <div class="proj">
+      <div class="tag">01</div>
+      <div>
+        <h3>Clone-aware AMR prediction in Nigerian E. coli</h3>
+        <p>A phenotype-validated machine learning framework for predicting antimicrobial resistance, built to avoid the false confidence that comes from ignoring bacterial clone structure.</p>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="tag">02</div>
+      <div>
+        <h3>Genomic epidemiology of drug-resistant S. Typhi</h3>
+        <p>A study classifying fluoroquinolone-resistant Salmonella Typhi sublineages in Nigeria using genomic data and machine learning.</p>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="tag">03</div>
+      <div>
+        <h3>NaijaHealth Sync</h3>
+        <p>A healthcare data collaboration platform with duplicate test and prescription detection, built to support Nigerian clinics working across languages.</p>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="tag">04</div>
+      <div>
+        <h3>Genomic surveillance for antimalarial resistance</h3>
+        <p>A framework examining why expanded genomic capacity hasn't yet translated into routine drug resistance surveillance across Africa.</p>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="tag">05</div>
+      <div>
+        <h3>One Health AMR surveillance dashboard</h3>
+        <p>A tool that screens uploaded sequencing data for resistance genes and flags results for epidemiological follow-up.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Joy Amarachi Okebugwu · Abuja, Nigeria<br>
+    <a href="mailto:">Reach out via LinkedIn</a> or view the <a href="https://github.com/joyreuben" target="_blank" rel="noopener">GitHub</a>.
+  </footer>
+</div>
+
+</body>
+</html>
